@@ -17,6 +17,13 @@ public class DownloadService {
 
     public S3Object downloadExcel(String fileName){
         log.info("Pobieram plik z S3: {}", fileName);
-        return s3Service.downloadFile(fileName);
+        try {
+            return s3Service.downloadFile(fileName);
+        } catch (Exception e) {
+            log.error("Blad przy pobieraniu, key={}", fileName, e);
+            return null;
+        }
+
+
     }
 }

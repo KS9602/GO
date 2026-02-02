@@ -50,7 +50,7 @@ public class ExcelService {
             IOSupplier<OCR<? extends Record>> ocr = entry.getValue();
 
             if (PDFText.contains(key) && ocr != null) {
-                log.info("Znaleziono NIP:{}", key);
+                log.info("Znaleziono NIP:{}", key.substring(key.length() - 4),key.length() -1);
                 if(PDFText.contains(ocr.get().getinvoiceNrPattern())){
                     return ocr.get();
                 }
@@ -79,7 +79,7 @@ public class ExcelService {
         public void generateExcel(String requestId, JsonNode filenames, String margin){
         Map<String, byte[]> excelFiles = new LinkedHashMap<>();
         for( int i = 0; i < filenames.size(); i++){
-            String filename = filenames.get(i).asText();
+            String filename = requestId + "_" + filenames.get(i).asText();
             S3Object object = s3Service.downloadFile(filename);
             if(object == null){
                 log.warn("Nie znaleziono pliku z S3:{}", filename);
@@ -96,7 +96,7 @@ public class ExcelService {
                     log.warn("Nie znaleziono klasy OCR");
                     continue;
                 }
-                String newFilename = filenames.get(i).asText().substring(0, filename.length() - 4) + ".xlsx";
+                String newFilename = filenames.get(i).asText().replaceFirst("\\.pdf$", ".xlsx");
                 double marginDouble = Double.parseDouble(margin);
                 List<?> rows = ocr.processDocument(document, marginDouble);
                 byte[] excelBaos = buildExcelFile(rows, newFilename, ocr.getLabels());

@@ -5,6 +5,8 @@ import com.amazonaws.SdkClientException;
 import com.amazonaws.services.s3.AmazonS3;
 import com.amazonaws.services.s3.model.ObjectMetadata;
 import com.amazonaws.services.s3.model.S3Object;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +14,7 @@ import java.io.InputStream;
 
 @Service
 public class S3Service {
+    private static final Logger log = LoggerFactory.getLogger(S3Service.class);
 
     private final AmazonS3 amazonS3;
 
@@ -39,6 +42,7 @@ public class S3Service {
     }
 
     public S3Object downloadFile(String fileName) {
+        log.info("Downloading file from S3: {}", fileName);
         return amazonS3.getObject(bucketName, fileName);
     }
 }

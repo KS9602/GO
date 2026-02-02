@@ -20,20 +20,12 @@ services:
       DB_PASSWORD: keycloak
 
       KC_PROXY: edge
-      KC_HOSTNAME: localhost
       KC_HOSTNAME_STRICT: "false"
       KC_HTTP_RELATIVE_PATH: /keycloak
-#      KC_HOSTNAME: keycloak
-#      KC_HOSTNAME_PORT: 9999
-#      KC_HOSTNAME_STRICT: false
-#      KC_PROXY: edge
-#    ports:
-#      - "9999:9999"
     depends_on:
       - postgres
     command:
     - start
-#    - --https-port=9999
     volumes:
       - keycloak_data:/opt/keycloak/data
     networks:
@@ -46,8 +38,6 @@ services:
       POSTGRES_DB: keycloak
       POSTGRES_USER: keycloak
       POSTGRES_PASSWORD: password
-#    ports:
-#      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -61,8 +51,6 @@ services:
       ZOOKEEPER_TICK_TIME: 2000
     networks:
       - backend
-#    ports:
-#      - "2181:2181"
 
   kafka:
     image: confluentinc/cp-kafka:7.4.0
@@ -71,8 +59,6 @@ services:
       - backend
     depends_on:
       - zookeeper
-#    ports:
-#      - "9092:9092"
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
@@ -95,8 +81,6 @@ services:
   api-gateway:
     build: api-gateway
     container_name: api-gateway
-#    ports:
-#      - "9998:9998"
     networks:
       - backend
       - outbound
@@ -110,7 +94,7 @@ services:
       AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
       AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
       AWS_REGION: ${AWS_REGION}
-      KEYCLOACK_SECRET: ${KEYCLOACK_SECRET_GO}
+      KEYCLOAK_SECRET: ${KEYCLOAK_SECRET}
     networks:
       - backend
       - outbound
@@ -126,7 +110,7 @@ services:
       AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
       AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
       AWS_REGION: ${AWS_REGION}
-      KEYCLOACK_SECRET: ${KEYCLOACK_SECRET_STORAGE}
+      KEYCLOAK_SECRET: ${KEYCLOAK_SECRET}
     networks:
       - backend
       - outbound
